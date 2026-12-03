@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UniFi WAN Control",
+        "description": "Lokales UniFi-OS-Konto verwenden. TLS-Prüfung nur bei einem vertrauenswürdigen lokalen Controller mit selbstsigniertem Zertifikat deaktivieren.",
+        "data": {
+          "host": "Controller-Hostname oder IPv4-Adresse",
+          "port": "HTTPS-Port",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "site": "Site",
+          "verify_ssl": "TLS-Zertifikat prüfen"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Ungültiger Host oder Site",
+      "invalid_auth": "Anmeldung fehlgeschlagen",
+      "cannot_connect": "Controller nicht erreichbar",
+      "no_wan": "Kein aktiver WAN-Anschluss gefunden"
+    },
+    "abort": {
+      "already_configured": "Controller bereits eingerichtet"
+    }
+  }
+}

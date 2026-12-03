@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UniFi WAN Control",
+        "description": "Use a local UniFi OS account. Disable SSL verification only for a trusted local controller with a self-signed certificate.",
+        "data": {
+          "host": "Controller hostname or IPv4 address",
+          "port": "HTTPS port",
+          "username": "Username",
+          "password": "Password",
+          "site": "Site",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid host or site",
+      "invalid_auth": "Authentication failed",
+      "cannot_connect": "Cannot connect to controller",
+      "no_wan": "No enabled WAN found"
+    },
+    "abort": {
+      "already_configured": "Controller already configured"
+    }
+  }
+}
