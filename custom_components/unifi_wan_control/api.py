@@ -53,14 +53,14 @@ class UniFiAPI:
             await self.close()
             raise
 
-    async def request(self, method, path, body=None):
+    async def request(self, method, path, body=None, *, v2=False):
         async with self.lock:
             for attempt in range(2):
                 if self.session is None:
                     await self.login()
                 headers = {"X-CSRF-Token": self.csrf} if self.csrf else {}
                 async with self.session.request(
-                    method, self.base + "/proxy/network/api/s/" + self.site + path,
+                    method, self.base + ("/proxy/network/v2/api/site/" if v2 else "/proxy/network/api/s/") + self.site + path,
                     json=body, headers=headers, ssl=self.ssl,
                     allow_redirects=False,
                 ) as response:
@@ -68,9 +68,13 @@ class UniFiAPI:
                         await response.read()
                         await self.login()
                         continue
-                    if response.status != 200:
-                        raise UniFiError(f"Network API HTTP {response.status}")
+                    if not 200 <= response.status < 300:
+                        raise UniFiError(f"{method} {path}: HTTP {response.status}")
                     self.csrf = response.headers.get("X-CSRF-Token", self.csrf)
+                    if v2:
+                        if not await response.read():
+                            return None
+                        return await response.json()
                     data = await response.json()
                     if data.get("meta", {}).get("rc") != "ok":
                         raise UniFiError("Network API rejected request")
@@ -86,6 +90,8 @@ class UniFiAPI:
     async def devices(self):
         return await self.request("GET", "/stat/device")
 
-    async def update(self, network_id, fields):
-        return await self.request("PUT", "/rest/networkconf/" + network_id, fields)
+    async def wan_configuration(self):
+        return await self.request("GET", "/wan/load-balancing/configuration", v2=True)
 
+    async def update_wan_configuration(self, config):
+        return await self.request("PUT", "/wan/load-balancing/configuration", config, v2=True)
