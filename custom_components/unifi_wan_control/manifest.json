@@ -1,7 +1,7 @@
 {
   "domain": "unifi_wan_control",
   "name": "UniFi WAN Control",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "config_flow": true,
   "documentation": "https://github.com/Draganis/unifi-wan-control",
   "issue_tracker": "https://github.com/Draganis/unifi-wan-control/issues",
